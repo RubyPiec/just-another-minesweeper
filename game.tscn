@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bty3abhul1gv7"]
+
+[ext_resource type="Script" uid="uid://c5r33pi3d711i" path="res://generate_board.gd" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://dyh3trf0vm11m" path="res://click_tile.gd" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://d2xj1uvxt6p26" path="res://textures/unclicked tile.png" id="2_feb5d"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vnf8w"]
+
+[sub_resource type="Gradient" id="Gradient_mwb40"]
+colors = PackedColorArray(0.49803922, 0.49803922, 0.49803922, 1, 0.49747366, 0.49747366, 0.49747366, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vcylh"]
+gradient = SubResource("Gradient_mwb40")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0gj0"]
+size = Vector2(1.0666665, 1.0666665)
+
+[node name="Node2D" type="Node2D" unique_id=1341737759]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=309523165]
+
+[node name="Board" type="MeshInstance2D" parent="." unique_id=1809291747]
+scale = Vector2(400, 400)
+mesh = SubResource("BoxMesh_vnf8w")
+texture = SubResource("GradientTexture1D_vcylh")
+script = ExtResource("1_80nbo")
+
+[node name="Tile" type="Sprite2D" parent="." unique_id=2013821283]
+texture_filter = 1
+position = Vector2(-180, -180)
+scale = Vector2(2, 2)
+texture = ExtResource("2_feb5d")
+
+[node name="Area2D" type="Area2D" parent="Tile" unique_id=1172460565]
+scale = Vector2(15, 15)
+script = ExtResource("2_e2o6t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tile/Area2D" unique_id=854850939]
+shape = SubResource("RectangleShape2D_v0gj0")
