@@ -1,5 +1,6 @@
 extends Node
 
+var hi = true # it has been revealed
 var board = []
 
 # Called when the node enters the scene tree for the first time.
