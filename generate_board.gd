@@ -46,18 +46,23 @@ func generateBoard(width, height, mine_ratio, coords, range) -> void:
 
 func visualizeBoard(width, height):
 	# KILLS the previous board
+	Globals.nodeBoard = []
 	for tile in get_parent().get_children():
 		if tile.name.match("*Tile *"):
 			tile.name = "garbage" # Frees up the name
 			tile.queue_free()
 		
 	for x in range(width):
+		var row = []
 		for y in range(height):
 			var clone = get_parent().find_child("Tile").duplicate()
+			row.append(clone)
 			clone.position.x = -180+x*400/width
 			clone.position.y = -180+y*400/height
 			clone.name = "Tile " + str(x) + " " + str(y) # They're swapped for some reason.
 			get_parent().add_child.call_deferred(clone)
+		Globals.nodeBoard.append(row)
+	# print(Globals.nodeBoard)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

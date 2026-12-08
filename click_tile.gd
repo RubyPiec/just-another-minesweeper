@@ -30,10 +30,10 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 			6:
 				texturePath = "res://textures/clicked tile 6.png"
 			null:
-				if Globals.board[coords[0]][coords[1]+1] == null:
-					var neighbor = get_parent().find_child("Tile " + str(coords[0]) + " " + str(coords[1]))
-					if neighbor:
-						neighbor.texturePath = "res://textures/clicked tile empty.png"
+				for i in Globals.getNeighbors(coords,1):
+					if str(Globals.board[i[0]][i[1]]) != "X" and i!=coords:
+						Globals.nodeBoard[i[0]][i[1]].get_children()[0]._input_event(_viewport, event, _shape_idx)
+					print("hi")
 				texturePath = "res://textures/clicked tile empty.png"
 		get_parent().texture = load(texturePath)
 		
