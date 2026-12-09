@@ -11,12 +11,7 @@ func generateBoard(width, height, mine_ratio, coords, range) -> void:
 	
 	# Place mines
 	# Avoid mines around the coordinates
-	var trueRange = 2*range-1
-	var safeSpots = []
-	for n in range(trueRange**2):
-		safeSpots.append([coords[0]+n%trueRange-range, coords[1]+floor(n/trueRange)-range])
-	print(safeSpots)
-	print([2,1] in safeSpots)
+	var safeSpots = Globals.getNeighbors(coords, range)
 	var placedMines = 0
 	while placedMines < width*height*mine_ratio:
 		var randCoords = [randi_range(0,height-1), randi_range(0,width-1)]

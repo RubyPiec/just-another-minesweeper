@@ -5,14 +5,22 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+		if get_parent().texture == load("res://textures/unclicked tile.png"):
+			get_parent().texture = load("res://textures/flagged tile.png")
+		else:
+			get_parent().texture = load("res://textures/unclicked tile.png")
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		print(self.get_parent().name)
+		if get_parent().texture == load("res://textures/flagged tile.png"):
+			return
+		# print(self.get_parent().name)
 		var strCoords = self.get_parent().name.split(' ').slice(1) # this might be bad practice
 		var coords = [int(strCoords[0]), int(strCoords[1])]
 		Globals.clickedTiles = Globals.clickedTiles+1
 		if Globals.clickedTiles == 1:
-			get_parent().get_parent().find_child("Board").generateBoard(10,10,0.15,coords,3)
-		print("yoo im clicked")
+			get_parent().get_parent().find_child("Board").generateBoard(10,10,0.15,coords,1)
+		# print("yoo im clicked")
+		get_parent().texture = load("res://textures/clicked tile error.png")
 		var texturePath = "res://textures/clicked tile error.png"
 		match Globals.board[coords[0]][coords[1]]:
 			"X": 
@@ -30,10 +38,13 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 			6:
 				texturePath = "res://textures/clicked tile 6.png"
 			null:
+				var unclickedTile = load("res://textures/unclicked tile.png")
 				for i in Globals.getNeighbors(coords,1):
-					if str(Globals.board[i[0]][i[1]]) != "X" and i!=coords:
-						Globals.nodeBoard[i[0]][i[1]].get_children()[0]._input_event(_viewport, event, _shape_idx)
-					print("hi")
+					if Globals.isInbounds(i) and i!=coords: # Filters out the coordinates not worth checking
+						if str(Globals.board[i[0]][i[1]]) != "X" and Globals.nodeBoard[i[0]][i[1]].texture == unclickedTile:
+							print(i, coords)
+							print(Globals.nodeBoard[i[0]][i[1]].texture)
+							Globals.nodeBoard[i[0]][i[1]].get_children()[0]._input_event(_viewport, event, _shape_idx)
 				texturePath = "res://textures/clicked tile empty.png"
 		get_parent().texture = load(texturePath)
 		
