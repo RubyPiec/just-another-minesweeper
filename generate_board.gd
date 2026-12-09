@@ -15,24 +15,27 @@ func generateBoard(width, height, mine_ratio, coords, distance) -> void:
 	
 	var safeSpots = Globals.getNeighbors(coords, distance)
 	var placedMines = 0.0
+	var placementAttempts = 0
 	while placedMines < width*height*mine_ratio:
+		if placementAttempts > width*height*10: 
+			# for a 300x300 board this still only takes like 900k attempts. shouldn't run for too long?
+			# i know this can definitely be optimized by only randomizing over the non-visited squares
+			print("Unable to place all mines.")
+			break
+		placementAttempts = placementAttempts + 1
 		var randCoords = [randi_range(0,height-1), randi_range(0,width-1)]
 		if board[randCoords[0]][randCoords[1]] not in mines:
 			if [randCoords[0], randCoords[1]] not in safeSpots:
-				if randi_range(0,100)>=20 and placedMines <= width*height*mine_ratio-1:
-					board[randCoords[0]][randCoords[1]] = 'X'
-					placedMines = placedMines + 1.0
-				else:
-					board[randCoords[0]][randCoords[1]] = 'x'
-					placedMines = placedMines + 0.5
+				board[randCoords[0]][randCoords[1]] = 'X'
+				placedMines = placedMines + 1.0
 	
 	# Place numbers
 	for x in range(width):
 		for y in range(height):
 			if str(board[y][x]) not in mines:
 				var borderingMines = 0.0
-				for n in range(9):
-					var offsetCoords = [x+n%3-1, y+floor(n/3)-1] # Check everything in 3x3 square around
+				var neighbors = Globals.getNeighbors([x,y], 1)
+				for offsetCoords in neighbors:
 					if offsetCoords[0] >= 0 and offsetCoords[0] < width and offsetCoords[1] >= 0 and offsetCoords[1] < height:
 						if str(board[offsetCoords[1]][offsetCoords[0]])=='X':
 							borderingMines = borderingMines + 1.0
@@ -71,7 +74,7 @@ func visualizeBoard(width, height):
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	visualizeBoard(10,10)
+	visualizeBoard(5,5)
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

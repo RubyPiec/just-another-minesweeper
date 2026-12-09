@@ -5,6 +5,32 @@ var board = []
 var nodeBoard = []
 var clickedTiles = 0
 
+var level = 0
+var upgrades = [
+	{
+		"name": "Larger starting area",
+		"cost": 200,
+		"description": "You're guaranteed to spawn with a 5x5 area."
+	}
+]
+var mines = [
+	{
+		"name": "Half mine",
+		"type": "passive",
+		"description": "Mines can now have a value of 0.5 mines. (not half as deadly)"
+	}
+]
+var problems = [
+	{
+		"name": "Flashlight",
+		"description": "You can only see the area around your cursor."
+	}
+]
+
+var ownedUpgrades = []
+var ownedMines = []
+var ownedProblems = []
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# print(getNeighbors([2,2],1))
