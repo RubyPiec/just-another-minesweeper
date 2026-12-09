@@ -1,6 +1,6 @@
 extends MeshInstance2D
 
-func generateBoard(width, height, mine_ratio, coords, range) -> void:
+func generateBoard(width, height, mine_ratio, coords, distance) -> void:
 	# Generates 2D empty board that frees up a (2n+1)x(2n+1) area around a coordinate
 	var board = []
 	board.resize(height)
@@ -11,30 +11,38 @@ func generateBoard(width, height, mine_ratio, coords, range) -> void:
 	
 	# Place mines
 	# Avoid mines around the coordinates
-	var safeSpots = Globals.getNeighbors(coords, range)
-	var placedMines = 0
+	var mines = ['x', 'X']
+	
+	var safeSpots = Globals.getNeighbors(coords, distance)
+	var placedMines = 0.0
 	while placedMines < width*height*mine_ratio:
 		var randCoords = [randi_range(0,height-1), randi_range(0,width-1)]
-		if board[randCoords[0]][randCoords[1]]!='X':
+		if board[randCoords[0]][randCoords[1]] not in mines:
 			if [randCoords[0], randCoords[1]] not in safeSpots:
-				board[randCoords[0]][randCoords[1]] = 'X'
-				placedMines = placedMines + 1
+				if randi_range(0,100)>=20 and placedMines <= width*height*mine_ratio-1:
+					board[randCoords[0]][randCoords[1]] = 'X'
+					placedMines = placedMines + 1.0
+				else:
+					board[randCoords[0]][randCoords[1]] = 'x'
+					placedMines = placedMines + 0.5
 	
 	# Place numbers
 	for x in range(width):
 		for y in range(height):
-			if str(board[y][x])!="X":
-				var borderingMines = 0
+			if str(board[y][x]) not in mines:
+				var borderingMines = 0.0
 				for n in range(9):
 					var offsetCoords = [x+n%3-1, y+floor(n/3)-1] # Check everything in 3x3 square around
 					if offsetCoords[0] >= 0 and offsetCoords[0] < width and offsetCoords[1] >= 0 and offsetCoords[1] < height:
 						if str(board[offsetCoords[1]][offsetCoords[0]])=='X':
-							borderingMines = borderingMines + 1
+							borderingMines = borderingMines + 1.0
+						if str(board[offsetCoords[1]][offsetCoords[0]])=='x':
+							borderingMines = borderingMines + 0.5
 				if borderingMines != 0:
 					board[y][x] = borderingMines
 				
 	print(board)
-	print(placedMines)
+	# print(placedMines)
 	Globals.board = board
 	
 	pass
@@ -52,8 +60,10 @@ func visualizeBoard(width, height):
 		for y in range(height):
 			var clone = get_parent().find_child("Tile").duplicate()
 			row.append(clone)
-			clone.position.x = -180+x*400/width
-			clone.position.y = -180+y*400/height
+			clone.scale.x = 400.0/float(width)/16.0
+			clone.scale.y = 400.0/float(height)/16.0
+			clone.position.x = -200+200/width+x*400/width
+			clone.position.y = -200+200/height+y*400/height
 			clone.name = "Tile " + str(x) + " " + str(y) # They're swapped for some reason.
 			get_parent().add_child.call_deferred(clone)
 		Globals.nodeBoard.append(row)

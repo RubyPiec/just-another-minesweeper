@@ -28,7 +28,6 @@ script = ExtResource("1_80nbo")
 [node name="Tile" type="Sprite2D" parent="." unique_id=2013821283]
 texture_filter = 1
 position = Vector2(-180, -580)
-scale = Vector2(2, 2)
 texture = ExtResource("2_feb5d")
 
 [node name="Area2D" type="Area2D" parent="Tile" unique_id=1172460565]

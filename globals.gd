@@ -10,10 +10,10 @@ func _ready() -> void:
 	# print(getNeighbors([2,2],1))
 	pass # Replace with function body.
 
-func getNeighbors(coords:Array,range:int):
+func getNeighbors(coords:Array,distance:int):
 	var neighbors = []
-	for i in range(coords[0]-range,coords[0]+range+1):
-		for j in range(coords[1]-range,coords[1]+range+1):
+	for i in range(coords[0]-distance,coords[0]+distance+1):
+		for j in range(coords[1]-distance,coords[1]+distance+1):
 			neighbors.append([i,j])
 	return neighbors
 

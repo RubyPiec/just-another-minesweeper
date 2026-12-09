@@ -25,25 +25,31 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 		match Globals.board[coords[0]][coords[1]]:
 			"X": 
 				texturePath = "res://textures/clicked tile mine.png"
-			1:
+			"x":
+				texturePath = "res://textures/clicked tile halfmine.png"
+			0.5:
+				texturePath = "res://textures/clicked tile half.png"
+			1.0:
 				texturePath = "res://textures/clicked tile 1.png"
-			2:
+			1.5:
+				texturePath = "res://textures/clicked tile 1andhalf.png"
+			2.0:
 				texturePath = "res://textures/clicked tile 2.png"
-			3:
+			2.5:
+				texturePath = "res://textures/clicked tile 2andhalf.png"
+			3.0:
 				texturePath = "res://textures/clicked tile 3.png"
-			4:
+			4.0:
 				texturePath = "res://textures/clicked tile 4.png"
-			5:
+			5.0:
 				texturePath = "res://textures/clicked tile 5.png"
-			6:
+			6.0:
 				texturePath = "res://textures/clicked tile 6.png"
 			null:
 				var unclickedTile = load("res://textures/unclicked tile.png")
 				for i in Globals.getNeighbors(coords,1):
 					if Globals.isInbounds(i) and i!=coords: # Filters out the coordinates not worth checking
 						if str(Globals.board[i[0]][i[1]]) != "X" and Globals.nodeBoard[i[0]][i[1]].texture == unclickedTile:
-							print(i, coords)
-							print(Globals.nodeBoard[i[0]][i[1]].texture)
 							Globals.nodeBoard[i[0]][i[1]].get_children()[0]._input_event(_viewport, event, _shape_idx)
 				texturePath = "res://textures/clicked tile empty.png"
 		get_parent().texture = load(texturePath)
