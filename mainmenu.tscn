@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dvicsjl7enbta"]
 
+[ext_resource type="Script" uid="uid://kd8j0spsv82" path="res://startgame.gd" id="1_cmhrf"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_v0gj0"]
 
 [sub_resource type="Gradient" id="Gradient_loy4s"]
@@ -32,3 +34,13 @@ offset_bottom = -92.0
 text = "Just Another Minesweeper"
 label_settings = SubResource("LabelSettings_v0gj0")
 horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=940709352]
+offset_left = -94.0
+offset_top = 65.0
+offset_right = 95.0
+offset_bottom = 116.0
+text = "Play"
+script = ExtResource("1_cmhrf")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

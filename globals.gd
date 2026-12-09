@@ -3,9 +3,14 @@ extends Node
 var hi = true # it has been revealed
 var board = []
 var nodeBoard = []
-var clickedTiles = 0
 
-var level = 0
+var clickedTiles = 0 # Just for this board
+var totalClickedTiles = 0
+
+var level = 1
+func determineSize():
+	return [level+2, level+2]
+
 var upgrades = [
 	{
 		"name": "Larger starting area",

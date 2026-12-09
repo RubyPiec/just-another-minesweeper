@@ -18,7 +18,7 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 		var coords = [int(strCoords[0]), int(strCoords[1])]
 		Globals.clickedTiles = Globals.clickedTiles+1
 		if Globals.clickedTiles == 1:
-			get_parent().get_parent().find_child("Board").generateBoard(5,5,0.15,coords,1)
+			get_parent().get_parent().find_child("Board").generateBoard(Globals.determineSize()[0],Globals.determineSize()[1],0.15,coords,1)
 		# print("yoo im clicked")
 		get_parent().texture = load("res://textures/clicked tile error.png")
 		var texturePath = "res://textures/clicked tile error.png"

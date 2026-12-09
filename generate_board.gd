@@ -74,7 +74,7 @@ func visualizeBoard(width, height):
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	visualizeBoard(5,5)
+	visualizeBoard(Globals.determineSize()[0],Globals.determineSize()[1])
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
