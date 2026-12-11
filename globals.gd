@@ -82,10 +82,9 @@ var shops = {
 
 var ownedItems = []
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# print(getNeighbors([2,2],1))
-	pass # Replace with function body.
+	pass
 
 func getNeighbors(coords:Array,distance:int):
 	var neighbors = []
@@ -97,6 +96,5 @@ func getNeighbors(coords:Array,distance:int):
 func isInbounds(coords:Array):
 	return coords[0]>=0 and coords[0]<board.size() and coords[1]>=0 and coords[1]<board[0].size()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

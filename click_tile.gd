@@ -1,6 +1,5 @@
 extends Area2D
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
@@ -58,6 +57,5 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 			get_tree().change_scene_to_file("res://shop.tscn")
 			Globals.clickedTiles = 0
 		
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
