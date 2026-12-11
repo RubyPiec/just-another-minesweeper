@@ -1,3 +1,63 @@
 [gd_scene format=3 uid="uid://5nmp607e5lcq"]
 
+[ext_resource type="Texture2D" uid="uid://c5roeio4babwb" path="res://textures/shop/errorsign.png" id="1_e7rdd"]
+[ext_resource type="Script" uid="uid://bd4cusn1lb0vi" path="res://generateshop.gd" id="2_e7rdd"]
+[ext_resource type="Texture2D" uid="uid://c6r4lqfbqllfp" path="res://textures/shop/upgrades/placeholder.png" id="3_blqjs"]
+[ext_resource type="Script" uid="uid://bi400taedoxi6" path="res://option.gd" id="4_fgaav"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rplqf"]
+
+[sub_resource type="Gradient" id="Gradient_loy4s"]
+colors = PackedColorArray(0, 0, 0, 1, 0.35906908, 0.35906908, 0.35906908, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_viryw"]
+gradient = SubResource("Gradient_loy4s")
+
 [node name="Node2D" type="Node2D" unique_id=1619480033]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=2102764857]
+position = Vector2(0.50001526, 3.5000153)
+scale = Vector2(1155, 666.99994)
+mesh = SubResource("BoxMesh_rplqf")
+texture = SubResource("GradientTexture1D_viryw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=901222584]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1792389432]
+position = Vector2(0, -186.75)
+scale = Vector2(1, 0.8303835)
+texture = ExtResource("1_e7rdd")
+script = ExtResource("2_e7rdd")
+
+[node name="Option1" type="TextureButton" parent="." unique_id=1433865225]
+offset_left = -512.0
+offset_right = -256.0
+offset_bottom = 256.0
+texture_normal = ExtResource("3_blqjs")
+script = ExtResource("4_fgaav")
+
+[node name="Option2" type="TextureButton" parent="." unique_id=1060639898]
+offset_left = -128.0
+offset_top = 15.0
+offset_right = 128.0
+offset_bottom = 271.0
+texture_normal = ExtResource("3_blqjs")
+script = ExtResource("4_fgaav")
+
+[node name="Option3" type="TextureButton" parent="." unique_id=1534018927]
+offset_left = 256.0
+offset_right = 512.0
+offset_bottom = 256.0
+texture_normal = ExtResource("3_blqjs")
+script = ExtResource("4_fgaav")
+
+[node name="Button" type="Button" parent="." unique_id=406276535]
+offset_left = -50.0
+offset_top = 281.0
+offset_right = 50.0
+offset_bottom = 312.0
+text = "Continue..."
+
+[connection signal="button_down" from="Option1" to="Option1" method="_on_button_down"]
+[connection signal="button_down" from="Option2" to="Option2" method="_on_button_down"]
+[connection signal="button_down" from="Option3" to="Option3" method="_on_button_down"]

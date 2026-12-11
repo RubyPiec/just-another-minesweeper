@@ -8,7 +8,7 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 		if get_parent().texture == load("res://textures/unclicked tile.png"):
 			get_parent().texture = load("res://textures/flagged tile.png")
-		else:
+		elif get_parent().texture == load("res://textures/flagged tile.png"):
 			get_parent().texture = load("res://textures/unclicked tile.png")
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if get_parent().texture == load("res://textures/flagged tile.png"):
@@ -53,6 +53,10 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 							Globals.nodeBoard[i[0]][i[1]].get_children()[0]._input_event(_viewport, event, _shape_idx)
 				texturePath = "res://textures/clicked tile empty.png"
 		get_parent().texture = load(texturePath)
+		if Globals.clickedTiles == Globals.safeTiles:
+			print("WIN!")
+			get_tree().change_scene_to_file("res://shop.tscn")
+			Globals.clickedTiles = 0
 		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

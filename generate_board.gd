@@ -28,6 +28,8 @@ func generateBoard(width, height, mine_ratio, coords, distance) -> void:
 			if [randCoords[0], randCoords[1]] not in safeSpots:
 				board[randCoords[0]][randCoords[1]] = 'X'
 				placedMines = placedMines + 1.0
+	Globals.mineCount = placedMines
+	Globals.safeTiles = width*height-placedMines
 	
 	# Place numbers
 	for x in range(width):
