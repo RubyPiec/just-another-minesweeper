@@ -3,11 +3,27 @@ extends TextureButton
 
 var availableOptions = []
 var option
+	
+func _make_custom_tooltip(for_text):
+	var new_text = '[color="red"]hello i am here to placeholder.[/color]\nhi i am placeholder text.\n[font_size=30]hi[/font_size]'
+	if Globals.getShopType()=="upgrades":
+		new_text = '[font_size=30]%s[/font_size]\n%s\n\nCost: [color="#ffff00"]%s[/color]' % [option["name"],option["description"],option["cost"]]
+	else:
+		new_text = '[font_size=30]%s[/font_size]\n%s' % [option["name"],option["description"]]
+	var label = RichTextLabel.new()
+	label.bbcode_enabled = true
+	label.custom_minimum_size = Vector2(320, 160)
+	label.text = new_text
+	return label
 
 func _ready() -> void:
 	# Initialize options
+	var shopType = Globals.getShopType()
+	if shopType != "upgrades":
+		get_parent().find_child("Continue").visible = false
+	else:
+		get_parent().find_child("Continue").visible = true
 	if self.name == 'Option2': # ...but only if you're option2. yes i know this is a really scuffed way to do it and i should probably put this in a different file but like that can happen later and stuff
-		var shopType = Globals.getShopType()
 		availableOptions = []
 		for i in Globals.shops[shopType]:
 			if i["requirement"].call() and i["id"] not in Globals.ownedItems:
@@ -47,5 +63,12 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_button_down() -> void:
-	if option["cost"] <= Globals.currency:
-		print("money!")
+	if Globals.getShopType() == "upgrades":
+		if option["cost"] <= Globals.currency and option["id"] not in Globals.ownedItems:
+			Globals.ownedItems.append(option["id"])
+			self.modulate = "#4f5200"
+			Globals.currency -= option["cost"]
+			get_parent().find_child("CurrencyText").text = str(int(Globals.currency))
+	else:
+		Globals.ownedItems.append(option["id"])
+		get_parent().find_child("Continue")._on_button_down()

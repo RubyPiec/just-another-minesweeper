@@ -17,6 +17,10 @@ gradient = SubResource("Gradient_mwb40")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v0gj0"]
 size = Vector2(1.0666665, 1.0666665)
 
+[sub_resource type="LabelSettings" id="LabelSettings_fgaav"]
+font_size = 64
+font_color = Color(1, 1, 0, 1)
+
 [node name="Node2D" type="Node2D" unique_id=1341737759]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=309523165]
@@ -60,23 +64,24 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CurrencyText" type="Label" parent="." unique_id=570939545]
-offset_left = 443.0
-offset_top = -322.0
-offset_right = 574.0
-offset_bottom = -279.0
+offset_left = 346.0
+offset_top = -289.0
+offset_right = 477.0
+offset_bottom = -201.0
 text = "0"
+label_settings = SubResource("LabelSettings_fgaav")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="MineCount" type="RichTextLabel" parent="." unique_id=416858915]
-visible = false
 offset_left = -200.0
 offset_top = 208.0
 offset_right = 200.0
 offset_bottom = 283.0
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "[color=\"#ff3333\"]?[/color] mines"
+text = "Level [color=\"#00ee00\"]1[/color]
+[color=\"#ff3333\"]?[/color] mines"
 horizontal_alignment = 1
 vertical_alignment = 1
 

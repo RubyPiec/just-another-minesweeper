@@ -54,7 +54,7 @@ func generateBoard(width, height, mine_ratio, coords, distance) -> void:
 	print(board)
 	# print(placedMines)
 	Globals.board = board
-	
+	get_parent().find_child("MineCount").text='Level [color="#00ee00"]%s[/color]\n[color="#ff3333"]%s[/color] mines' % [Globals.level, int(placedMines) if fmod(placedMines,1.0) == 0 else placedMines]
 	pass
 
 func visualizeBoard(width, height):
@@ -82,6 +82,7 @@ func visualizeBoard(width, height):
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	visualizeBoard(Globals.determineSize()[0],Globals.determineSize()[1])
+	get_parent().find_child("MineCount").text='Level [color="#00ee00"]%s[/color]\n ' % [Globals.level]
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

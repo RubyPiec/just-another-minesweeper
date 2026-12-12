@@ -30,8 +30,10 @@ func getShopType():
 	return null
 
 func kill():
+	lives = lives - 1
 	if lives <= 0:
 		print("kill")
+		get_tree().change_scene_to_file("res://deathscreen.tscn")
 
 var mineCount = 0
 var safeTiles = 0
@@ -43,17 +45,25 @@ var shops = {
 		{
 			"id": "largerstart",
 			"name": "Larger starting area",
-			"cost": 200,
+			"cost": 50,
 			"description": "You're guaranteed to spawn with a 5x5 area.",
 			"requirement": func():return level>=1,
-			"texture": "res://textures/shop/upgrades/placeholder.png"
+			"texture": "res://textures/shop/upgrades/largerarea.png"
 		},
 		{
 			"id": "defusal",
 			"name": "Mine defusal kit",
-			"cost": 100,
+			"cost": 20,
 			"description": "Allows you to defuse one mine, every level.",
-			"requirement": func():return level>=0,
+			"requirement": func():return level>=1,
+			"texture": "res://textures/shop/upgrades/defusal.png"
+		},
+		{
+			"id": "placeholder",
+			"name": "Secret placeholder",
+			"cost": 10,
+			"description": "Holds place.",
+			"requirement": func(): return level>=1,
 			"texture": "res://textures/shop/upgrades/placeholder.png"
 		}
 	],
@@ -63,7 +73,8 @@ var shops = {
 			"name": "Half mine",
 			"type": "passive",
 			"description": "Mines can now have a value of 0.5 mines. (they're not half as deadly)",
-			"texture": "res://textures/shop/upgrades/placeholder.png"
+			"requirement": func():return level>=1,
+			"texture": "res://textures/shop/mines/placeholder.png"
 		}
 	],
 	"problems": [
@@ -71,13 +82,15 @@ var shops = {
 			"id": "flashlight",
 			"name": "Flashlight",
 			"description": "You can only see the area around your cursor.",
-			"texture": "res://textures/shop/upgrades/placeholder.png"
+			"requirement": func():return level>=1,
+			"texture": "res://textures/shop/problems/placeholder.png"
 		},
 		{
 			"id": "movement",
 			"name": "Moving tiles",
 			"description": "Tiles keep moving...",
-			"texture": "res://textures/shop/upgrades/placeholder.png"
+			"requirement": func():return level>=1,
+			"texture": "res://textures/shop/problems/placeholder.png"
 		}
 	]
 }

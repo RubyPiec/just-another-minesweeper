@@ -13,6 +13,9 @@ func _process(delta: float) -> void:
 
 
 func _on_pressed() -> void:
+	Globals.level = 1
+	Globals.ownedItems = []
+	Globals.inPhase2 = false
 	get_tree().change_scene_to_file("res://game.tscn")
 	print("hi")
 	pass # Replace with function body.

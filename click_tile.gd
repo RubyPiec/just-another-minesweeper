@@ -57,18 +57,19 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 				texturePath = "res://textures/clicked tile empty.png"
 		get_parent().texture = load(texturePath)
 		if Globals.clickedTiles >= Globals.safeTiles:
-			print("PHASE 2!")
-			Globals.inPhase2 = true
-			get_parent().get_parent().find_child("TimerText").visible = true
-			
-			# adds yellow overlay
-			get_parent().get_parent().find_child("Yellow").z_index = 5
-			get_parent().get_parent().find_child("CollectionTimer").start(Globals.getTimerDuration())
-			
-			# creates an exit
-			Globals.exitCoords.shuffle()
-			var exitCoords = Globals.exitCoords[0]
-			Globals.nodeBoard[exitCoords[0]][exitCoords[1]].texture = load("res://textures/exit tile.png")
+			if not Globals.inPhase2:
+				print("PHASE 2!")
+				Globals.inPhase2 = true
+				get_parent().get_parent().find_child("TimerText").visible = true
+				
+				# adds yellow overlay
+				get_parent().get_parent().find_child("Yellow").z_index = 5
+				get_parent().get_parent().find_child("CollectionTimer").start(Globals.getTimerDuration())
+				
+				# creates an exit
+				Globals.exitCoords.shuffle()
+				var exitCoords = Globals.exitCoords[0]
+				Globals.nodeBoard[exitCoords[0]][exitCoords[1]].texture = load("res://textures/exit tile.png")
 
 func _on_mouse_entered() -> void:
 	var strCoords = self.get_parent().name.split(' ').slice(1) # this might be bad practice (yes this is copied code)

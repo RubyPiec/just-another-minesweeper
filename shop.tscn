@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bd4cusn1lb0vi" path="res://generateshop.gd" id="2_e7rdd"]
 [ext_resource type="Texture2D" uid="uid://c6r4lqfbqllfp" path="res://textures/shop/upgrades/placeholder.png" id="3_blqjs"]
 [ext_resource type="Script" uid="uid://bi400taedoxi6" path="res://option.gd" id="4_fgaav"]
+[ext_resource type="Script" uid="uid://fc3xklkdtggf" path="res://continue.gd" id="5_6lah5"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_rplqf"]
 
@@ -12,6 +13,10 @@ colors = PackedColorArray(0, 0, 0, 1, 0.35906908, 0.35906908, 0.35906908, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_viryw"]
 gradient = SubResource("Gradient_loy4s")
+
+[sub_resource type="LabelSettings" id="LabelSettings_fgaav"]
+font_size = 64
+font_color = Color(1, 1, 0, 1)
 
 [node name="Node2D" type="Node2D" unique_id=1619480033]
 
@@ -30,9 +35,12 @@ texture = ExtResource("1_e7rdd")
 script = ExtResource("2_e7rdd")
 
 [node name="Option1" type="TextureButton" parent="." unique_id=1433865225]
-offset_left = -512.0
-offset_right = -256.0
+offset_left = -448.0
+offset_right = -192.0
 offset_bottom = 256.0
+tooltip_text = "[color=\"red\"]hello i am here to placeholder.[/color]
+hi i am placeholder text. 
+[font_size=30]hi[/font_size]"
 texture_normal = ExtResource("3_blqjs")
 script = ExtResource("4_fgaav")
 
@@ -41,23 +49,41 @@ offset_left = -128.0
 offset_top = 15.0
 offset_right = 128.0
 offset_bottom = 271.0
+tooltip_text = "[color=\"red\"]hello i am here to placeholder.[/color]
+hi i am placeholder text. 
+[font_size=30]hi[/font_size]"
 texture_normal = ExtResource("3_blqjs")
 script = ExtResource("4_fgaav")
 
 [node name="Option3" type="TextureButton" parent="." unique_id=1534018927]
-offset_left = 256.0
-offset_right = 512.0
+offset_left = 192.0
+offset_right = 448.0
 offset_bottom = 256.0
+tooltip_text = "[color=\"red\"]hello i am here to placeholder.[/color]
+hi i am placeholder text. 
+[font_size=30]hi[/font_size]"
 texture_normal = ExtResource("3_blqjs")
 script = ExtResource("4_fgaav")
 
-[node name="Button" type="Button" parent="." unique_id=406276535]
+[node name="Continue" type="Button" parent="." unique_id=406276535]
 offset_left = -50.0
 offset_top = 281.0
 offset_right = 50.0
 offset_bottom = 312.0
 text = "Continue..."
+script = ExtResource("5_6lah5")
+
+[node name="CurrencyText" type="Label" parent="." unique_id=790339665]
+offset_left = 411.0
+offset_top = -305.0
+offset_right = 542.0
+offset_bottom = -217.0
+text = "0"
+label_settings = SubResource("LabelSettings_fgaav")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="button_down" from="Option1" to="Option1" method="_on_button_down"]
 [connection signal="button_down" from="Option2" to="Option2" method="_on_button_down"]
 [connection signal="button_down" from="Option3" to="Option3" method="_on_button_down"]
+[connection signal="button_down" from="Continue" to="Continue" method="_on_button_down"]
