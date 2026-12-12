@@ -9,6 +9,8 @@ func generateBoard(width, height, mine_ratio, coords, distance) -> void:
 	for i in range(height):
 		board[i]=row.duplicate_deep(2) # Makes each row individually editable
 	
+	Globals.exitCoords = []
+	
 	# Place mines
 	# Avoid mines around the coordinates
 	var mines = ['x', 'X']
@@ -45,6 +47,9 @@ func generateBoard(width, height, mine_ratio, coords, distance) -> void:
 							borderingMines = borderingMines + 0.5
 				if borderingMines != 0:
 					board[y][x] = borderingMines
+				else:
+					# Generates possible exit coordinates
+					Globals.exitCoords.append([y,x])
 				
 	print(board)
 	# print(placedMines)

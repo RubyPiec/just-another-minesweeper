@@ -4,11 +4,11 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_v0gj0"]
 
-[sub_resource type="Gradient" id="Gradient_loy4s"]
+[sub_resource type="Gradient" id="Gradient_cmhrf"]
 colors = PackedColorArray(0, 0, 0, 1, 0.35906908, 0.35906908, 0.35906908, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_loy4s"]
-gradient = SubResource("Gradient_loy4s")
+gradient = SubResource("Gradient_cmhrf")
 
 [sub_resource type="SystemFont" id="SystemFont_7moh2"]
 

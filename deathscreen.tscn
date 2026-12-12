@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dteqlnni1b55q"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_2lccq"]
+
+[sub_resource type="Gradient" id="Gradient_loy4s"]
+colors = PackedColorArray(0, 0, 0, 1, 0.20152658, 0.20152658, 0.20152652, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ftl74"]
+gradient = SubResource("Gradient_loy4s")
+
+[node name="Node2D" type="Node2D" unique_id=1607702885]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1617289994]
+position = Vector2(0.50001526, 3.5000153)
+scale = Vector2(1155, 666.99994)
+mesh = SubResource("BoxMesh_2lccq")
+texture = SubResource("GradientTexture1D_ftl74")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1712270544]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=823521631]
+offset_left = -577.0
+offset_top = -322.0
+offset_right = 577.0
+offset_bottom = 324.0
+bbcode_enabled = true
+text = "You are dead."
+horizontal_alignment = 1
+vertical_alignment = 1

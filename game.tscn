@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://c5r33pi3d711i" path="res://generate_board.gd" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://dyh3trf0vm11m" path="res://click_tile.gd" id="2_e2o6t"]
 [ext_resource type="Texture2D" uid="uid://d2xj1uvxt6p26" path="res://textures/unclicked tile.png" id="2_feb5d"]
+[ext_resource type="Script" uid="uid://cnpsmgo0ave11" path="res://timer.gd" id="4_7jktm"]
+[ext_resource type="Texture2D" uid="uid://bdcd8hbqi8s1c" path="res://textures/yellow.png" id="4_fc0e3"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_vnf8w"]
 
@@ -36,3 +38,47 @@ script = ExtResource("2_e2o6t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tile/Area2D" unique_id=854850939]
 shape = SubResource("RectangleShape2D_v0gj0")
+
+[node name="CollectionTimer" type="Timer" parent="." unique_id=1450800858]
+one_shot = true
+script = ExtResource("4_7jktm")
+
+[node name="Yellow" type="Sprite2D" parent="." unique_id=1724766955]
+z_index = -1
+texture = ExtResource("4_fc0e3")
+
+[node name="TimerText" type="RichTextLabel" parent="." unique_id=927324668]
+visible = false
+offset_left = -200.0
+offset_top = -278.0
+offset_right = 200.0
+offset_bottom = -203.0
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Map will explode in [color=\"#ff3333\"]5.0[/color]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CurrencyText" type="Label" parent="." unique_id=570939545]
+offset_left = 443.0
+offset_top = -322.0
+offset_right = 574.0
+offset_bottom = -279.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MineCount" type="RichTextLabel" parent="." unique_id=416858915]
+visible = false
+offset_left = -200.0
+offset_top = 208.0
+offset_right = 200.0
+offset_bottom = 283.0
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[color=\"#ff3333\"]?[/color] mines"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="Tile/Area2D" to="Tile/Area2D" method="_on_mouse_entered"]
+[connection signal="timeout" from="CollectionTimer" to="CollectionTimer" method="_on_timeout"]

@@ -2,6 +2,7 @@ extends TextureButton
 
 
 var availableOptions = []
+var option
 
 func _ready() -> void:
 	# Initialize options
@@ -12,26 +13,39 @@ func _ready() -> void:
 			if i["requirement"].call() and i["id"] not in Globals.ownedItems:
 				availableOptions.append(i)
 		print(availableOptions)
+		var optionNodes = [get_parent().find_child("Option1"), get_parent().find_child("Option2"), get_parent().find_child("Option3")]
+		availableOptions.shuffle()
 		match availableOptions.size():
+			0:
+				optionNodes[0].visible = false
+				optionNodes[1].visible = false
+				optionNodes[2].visible = false
 			1:
 				print(1)
-				get_parent().find_child("Option1").visible = false
-				get_parent().find_child("Option3").visible = false
+				optionNodes[0].visible = false
+				optionNodes[1].option = availableOptions[0]
+				optionNodes[1].texture_normal = load(availableOptions[0]["texture"])
+				optionNodes[2].visible = false
 			2: 
 				print(2)
-				get_parent().find_child("Option2").visible = false
-			3:
-				print("here i will be shuffling the list.")
+				optionNodes[0].option = availableOptions[0]
+				optionNodes[0].texture_normal = load(availableOptions[0]["texture"])
+				optionNodes[1].visible = false
+				optionNodes[2].option = availableOptions[1]
+				optionNodes[2].texture_normal = load(availableOptions[1]["texture"])
 			_:
-				print("here i will be randomizing which options it shows.")
-
+				optionNodes[0].option = availableOptions[0]
+				optionNodes[0].texture_normal = load(availableOptions[0]["texture"])
+				optionNodes[1].option = availableOptions[1]
+				optionNodes[1].texture_normal = load(availableOptions[1]["texture"])
+				optionNodes[2].option = availableOptions[2]
+				optionNodes[2].texture_normal = load(availableOptions[2]["texture"])
+				# cant make every option choose its own texture because theres no guarantee option generates before that
 
 
 func _process(delta: float) -> void:
 	pass
 
 func _on_button_down() -> void:
-	availableOptions = get_parent().find_child("Option2").availableOptions 
-	# option 2 is the only one with the actual data lmao so everything has to get it from there
-	print(availableOptions)
-	
+	if option["cost"] <= Globals.currency:
+		print("money!")

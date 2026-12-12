@@ -4,12 +4,21 @@ var hi = true # it has been revealed
 var board = []
 var nodeBoard = []
 
+var lastMouseHover
+var exitCoords = []
+
 var clickedTiles = 0 # Just for this board
 var totalClickedTiles = 0
 
+var inPhase2 = false
+
 var level = 1
+var lives = 1
 func determineSize():
 	return [level+4, level+4]
+
+func getTimerDuration():
+	return 5
 
 func getShopType():
 	if level % 3 == 0:
@@ -19,6 +28,10 @@ func getShopType():
 	elif level % 3 == 2:
 		return "problems"
 	return null
+
+func kill():
+	if lives <= 0:
+		print("kill")
 
 var mineCount = 0
 var safeTiles = 0
@@ -32,35 +45,16 @@ var shops = {
 			"name": "Larger starting area",
 			"cost": 200,
 			"description": "You're guaranteed to spawn with a 5x5 area.",
-			"requirement": func():return mineCount>=1
+			"requirement": func():return level>=1,
+			"texture": "res://textures/shop/upgrades/placeholder.png"
 		},
 		{
-			"id": "placeholder",
-			"name": "Secret upgrade??",
-			"cost": 2,
-			"description": "wowie, this should only be purchasable past level 1.",
-			"requirement": func():return level>=2
-		},
-		{
-			"id": "placeholder2",
-			"name": "second placeholder",
-			"cost": 3,
-			"description": "hi this is the second placeholder made to fill up the list.,..",
-			"requirement": func():return true
-		},
-		{
-			"id": "placeholder3",
-			"name": "THIRD placeholder",
-			"cost": 4,
-			"description": "hi this is the THIRD placeholder made to fill up the list.,..",
-			"requirement": func():return false
-		},
-		{
-			"id": "placeholder4",
-			"name": "last placeholder..",
-			"cost": 4,
-			"description": "hi this is the LAST placeholder made to fill up the list.,..",
-			"requirement": func():return false
+			"id": "defusal",
+			"name": "Mine defusal kit",
+			"cost": 100,
+			"description": "Allows you to defuse one mine, every level.",
+			"requirement": func():return level>=0,
+			"texture": "res://textures/shop/upgrades/placeholder.png"
 		}
 	],
 	"mines": [
@@ -68,14 +62,22 @@ var shops = {
 			"id": "halfmine",
 			"name": "Half mine",
 			"type": "passive",
-			"description": "Mines can now have a value of 0.5 mines. (not half as deadly)"
+			"description": "Mines can now have a value of 0.5 mines. (they're not half as deadly)",
+			"texture": "res://textures/shop/upgrades/placeholder.png"
 		}
 	],
 	"problems": [
 		{
 			"id": "flashlight",
 			"name": "Flashlight",
-			"description": "You can only see the area around your cursor."
+			"description": "You can only see the area around your cursor.",
+			"texture": "res://textures/shop/upgrades/placeholder.png"
+		},
+		{
+			"id": "movement",
+			"name": "Moving tiles",
+			"description": "Tiles keep moving...",
+			"texture": "res://textures/shop/upgrades/placeholder.png"
 		}
 	]
 }

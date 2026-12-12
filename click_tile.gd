@@ -9,13 +9,15 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 			get_parent().texture = load("res://textures/flagged tile.png")
 		elif get_parent().texture == load("res://textures/flagged tile.png"):
 			get_parent().texture = load("res://textures/unclicked tile.png")
+			
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if get_parent().texture == load("res://textures/flagged tile.png"):
+		if get_parent().texture != load("res://textures/unclicked tile.png"):
 			return
 		# print(self.get_parent().name)
 		var strCoords = self.get_parent().name.split(' ').slice(1) # this might be bad practice
 		var coords = [int(strCoords[0]), int(strCoords[1])]
 		Globals.clickedTiles = Globals.clickedTiles+1
+		Globals.totalClickedTiles = Globals.totalClickedTiles+1
 		if Globals.clickedTiles == 1:
 			get_parent().get_parent().find_child("Board").generateBoard(Globals.determineSize()[0],Globals.determineSize()[1],0.15,coords,1)
 		# print("yoo im clicked")
@@ -24,8 +26,10 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 		match Globals.board[coords[0]][coords[1]]:
 			"X": 
 				texturePath = "res://textures/clicked tile mine.png"
+				Globals.kill()
 			"x":
 				texturePath = "res://textures/clicked tile halfmine.png"
+				Globals.kill()
 			0.5:
 				texturePath = "res://textures/clicked tile half.png"
 			1.0:
@@ -52,10 +56,43 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 							Globals.nodeBoard[i[0]][i[1]].get_children()[0]._input_event(_viewport, event, _shape_idx)
 				texturePath = "res://textures/clicked tile empty.png"
 		get_parent().texture = load(texturePath)
-		if Globals.clickedTiles == Globals.safeTiles:
-			print("WIN!")
+		if Globals.clickedTiles >= Globals.safeTiles:
+			print("PHASE 2!")
+			Globals.inPhase2 = true
+			get_parent().get_parent().find_child("TimerText").visible = true
+			
+			# adds yellow overlay
+			get_parent().get_parent().find_child("Yellow").z_index = 5
+			get_parent().get_parent().find_child("CollectionTimer").start(Globals.getTimerDuration())
+			
+			# creates an exit
+			Globals.exitCoords.shuffle()
+			var exitCoords = Globals.exitCoords[0]
+			Globals.nodeBoard[exitCoords[0]][exitCoords[1]].texture = load("res://textures/exit tile.png")
+
+func _on_mouse_entered() -> void:
+	var strCoords = self.get_parent().name.split(' ').slice(1) # this might be bad practice (yes this is copied code)
+	var coords = [int(strCoords[0]), int(strCoords[1])]
+	Globals.lastMouseHover = coords
+	if Globals.inPhase2:
+		if self.get_parent().texture.resource_path == "res://textures/exit tile.png":
 			get_tree().change_scene_to_file("res://shop.tscn")
 			Globals.clickedTiles = 0
-		
+			print("LEAVE")
+			return
+		if typeof(Globals.board[coords[0]][coords[1]]) == TYPE_FLOAT:
+			Globals.currency = Globals.currency + Globals.board[coords[0]][coords[1]]
+			Globals.board[coords[0]][coords[1]]=null
+			get_parent().texture = load("res://textures/clicked tile empty.png")
+		else:
+			match Globals.board[coords[0]][coords[1]]:
+				"X": 
+					Globals.kill()
+				"x":
+					Globals.kill()
+				_:
+					pass
+		get_parent().get_parent().find_child("CurrencyText").text = str(int(Globals.currency))
+
 func _process(delta: float) -> void:
 	pass
