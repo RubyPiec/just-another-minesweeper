@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://e484nawyk68e"]
+
+[ext_resource type="Texture2D" uid="uid://c7le3bkjy2p47" path="res://textures/homing mine.png" id="1_tl7pm"]
+[ext_resource type="Script" uid="uid://caih6jg3ak4gs" path="res://homing_mine.gd" id="2_liek8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v0gj0"]
+radius = 19.104973
+
+[node name="HomingMine" type="Sprite2D" unique_id=1313145552]
+z_index = 5
+texture_filter = 1
+texture = ExtResource("1_tl7pm")
+script = ExtResource("2_liek8")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=469516299]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1713551930]
+position = Vector2(1, 0)
+shape = SubResource("CircleShape2D_v0gj0")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]

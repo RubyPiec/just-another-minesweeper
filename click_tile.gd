@@ -19,7 +19,10 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 		Globals.clickedTiles = Globals.clickedTiles+1
 		Globals.totalClickedTiles = Globals.totalClickedTiles+1
 		if Globals.clickedTiles == 1:
-			get_parent().get_parent().find_child("Board").generateBoard(Globals.determineSize()[0],Globals.determineSize()[1],0.15,coords,1)
+			var unlockRadius = 1
+			if "largerstart" in Globals.ownedItems:
+				unlockRadius = 2
+			get_parent().get_parent().find_child("Board").generateBoard(Globals.determineSize()[0],Globals.determineSize()[1],0.15,coords,unlockRadius)
 		# print("yoo im clicked")
 		get_parent().texture = load("res://textures/clicked tile error.png")
 		var texturePath = "res://textures/clicked tile error.png"
@@ -42,8 +45,12 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 				texturePath = "res://textures/clicked tile 2andhalf.png"
 			3.0:
 				texturePath = "res://textures/clicked tile 3.png"
+			3.5:
+				texturePath = "res://textures/clicked tile 3andhalf.png"
 			4.0:
 				texturePath = "res://textures/clicked tile 4.png"
+			4.5:
+				texturePath = "res://textures/clicked tile 4andhalf.png"
 			5.0:
 				texturePath = "res://textures/clicked tile 5.png"
 			6.0:
@@ -82,7 +89,10 @@ func _on_mouse_entered() -> void:
 			print("LEAVE")
 			return
 		if typeof(Globals.board[coords[0]][coords[1]]) == TYPE_FLOAT:
-			Globals.currency = Globals.currency + Globals.board[coords[0]][coords[1]]
+			var gainAmount = Globals.board[coords[0]][coords[1]]
+			if "payraise" in Globals.ownedItems:
+				gainAmount = gainAmount * 1.25
+			Globals.currency = Globals.currency + gainAmount
 			Globals.board[coords[0]][coords[1]]=null
 			get_parent().texture = load("res://textures/clicked tile empty.png")
 		else:
@@ -96,4 +106,7 @@ func _on_mouse_entered() -> void:
 		get_parent().get_parent().find_child("CurrencyText").text = str(int(Globals.currency))
 
 func _process(delta: float) -> void:
+	if "movement" in Globals.ownedItems and randi_range(1,1000)==1000: # randomly move up, down, left, or right, but only sometimes
+		get_parent().position.y = get_parent().position.y + randi_range(-3,3)
+		get_parent().position.x = get_parent().position.x + randi_range(-3,3)
 	pass

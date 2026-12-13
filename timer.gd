@@ -10,6 +10,7 @@ func _process(delta: float) -> void:
 
 
 func _on_timeout() -> void:
-	Globals.kill()
+	Globals.lives = 1 # just making sure the player definitely does in fact die
+	Globals.kill() 
 	
 	pass

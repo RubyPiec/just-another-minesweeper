@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://dyh3trf0vm11m" path="res://click_tile.gd" id="2_e2o6t"]
 [ext_resource type="Texture2D" uid="uid://d2xj1uvxt6p26" path="res://textures/unclicked tile.png" id="2_feb5d"]
 [ext_resource type="Script" uid="uid://cnpsmgo0ave11" path="res://timer.gd" id="4_7jktm"]
-[ext_resource type="Texture2D" uid="uid://bdcd8hbqi8s1c" path="res://textures/yellow.png" id="4_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://bdcd8hbqi8s1c" path="res://textures/ui/yellow.png" id="5_7jktm"]
+[ext_resource type="Texture2D" uid="uid://guuk6i2ksnia" path="res://textures/ui/flashlight.png" id="6_eow3j"]
+[ext_resource type="Script" uid="uid://d3lm7l7t8d2s1" path="res://flashlight.gd" id="7_j5wjh"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_vnf8w"]
 
@@ -21,7 +23,11 @@ size = Vector2(1.0666665, 1.0666665)
 font_size = 64
 font_color = Color(1, 1, 0, 1)
 
-[node name="Node2D" type="Node2D" unique_id=1341737759]
+[sub_resource type="LabelSettings" id="LabelSettings_v0gj0"]
+font_size = 48
+font_color = Color(1, 0, 0, 1)
+
+[node name="Game" type="Node2D" unique_id=1341737759]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=309523165]
 
@@ -49,7 +55,7 @@ script = ExtResource("4_7jktm")
 
 [node name="Yellow" type="Sprite2D" parent="." unique_id=1724766955]
 z_index = -1
-texture = ExtResource("4_fc0e3")
+texture = ExtResource("5_7jktm")
 
 [node name="TimerText" type="RichTextLabel" parent="." unique_id=927324668]
 visible = false
@@ -64,10 +70,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CurrencyText" type="Label" parent="." unique_id=570939545]
-offset_left = 346.0
-offset_top = -289.0
-offset_right = 477.0
-offset_bottom = -201.0
+offset_left = 420.0
+offset_top = -305.0
+offset_right = 551.0
+offset_bottom = -217.0
 text = "0"
 label_settings = SubResource("LabelSettings_fgaav")
 horizontal_alignment = 1
@@ -84,6 +90,35 @@ text = "Level [color=\"#00ee00\"]1[/color]
 [color=\"#ff3333\"]?[/color] mines"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="COLLECT" type="RichTextLabel" parent="." unique_id=1045939575]
+visible = false
+z_index = 1
+offset_left = -577.0
+offset_top = -327.0
+offset_right = 577.0
+offset_bottom = 323.0
+bbcode_enabled = true
+text = "[font_size=100][color=orange]COLLECT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HP" type="Label" parent="." unique_id=534000341]
+offset_left = -551.0
+offset_top = -305.0
+offset_right = -420.0
+offset_bottom = -217.0
+text = "1 HP"
+label_settings = SubResource("LabelSettings_v0gj0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Flashlight" type="Sprite2D" parent="." unique_id=1806575876]
+visible = false
+z_index = 10
+scale = Vector2(2, 2)
+texture = ExtResource("6_eow3j")
+script = ExtResource("7_j5wjh")
 
 [connection signal="mouse_entered" from="Tile/Area2D" to="Tile/Area2D" method="_on_mouse_entered"]
 [connection signal="timeout" from="CollectionTimer" to="CollectionTimer" method="_on_timeout"]

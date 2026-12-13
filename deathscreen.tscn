@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dteqlnni1b55q"]
 
+[ext_resource type="Script" uid="uid://dbjfwbsr1tdw6" path="res://retry.gd" id="1_ftl74"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_2lccq"]
 
 [sub_resource type="Gradient" id="Gradient_loy4s"]
@@ -27,3 +29,13 @@ bbcode_enabled = true
 text = "You are dead."
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Retry" type="Button" parent="." unique_id=1554114315]
+offset_left = -50.0
+offset_top = 18.0
+offset_right = 50.0
+offset_bottom = 38.0
+text = "Go back"
+script = ExtResource("1_ftl74")
+
+[connection signal="button_down" from="Retry" to="Retry" method="_on_button_down"]

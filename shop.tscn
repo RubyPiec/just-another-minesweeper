@@ -74,9 +74,9 @@ text = "Continue..."
 script = ExtResource("5_6lah5")
 
 [node name="CurrencyText" type="Label" parent="." unique_id=790339665]
-offset_left = 411.0
+offset_left = 420.0
 offset_top = -305.0
-offset_right = 542.0
+offset_right = 551.0
 offset_bottom = -217.0
 text = "0"
 label_settings = SubResource("LabelSettings_fgaav")

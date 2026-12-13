@@ -18,6 +18,7 @@ func generateBoard(width, height, mine_ratio, coords, distance) -> void:
 	var safeSpots = Globals.getNeighbors(coords, distance)
 	var placedMines = 0.0
 	var placementAttempts = 0
+	
 	while placedMines < width*height*mine_ratio:
 		if placementAttempts > width*height*10: 
 			# for a 300x300 board this still only takes like 900k attempts. shouldn't run for too long?
@@ -28,15 +29,30 @@ func generateBoard(width, height, mine_ratio, coords, distance) -> void:
 		var randCoords = [randi_range(0,height-1), randi_range(0,width-1)]
 		if board[randCoords[0]][randCoords[1]] not in mines:
 			if [randCoords[0], randCoords[1]] not in safeSpots:
-				board[randCoords[0]][randCoords[1]] = 'X'
-				placedMines = placedMines + 1.0
+				if placedMines+1 <= ceil(width*height*mine_ratio):
+					if "halfmine" in Globals.ownedItems:
+						if (randi_range(1,5)>4) or ("morehalfmines" in Globals.ownedItems and randi_range(1,5)<2):
+							print("HALFMINE PLACED")
+							board[randCoords[0]][randCoords[1]] = 'x'
+							placedMines = placedMines + 0.5
+						else:  #this code is a mess im so sorry
+							board[randCoords[0]][randCoords[1]] = 'X'
+							placedMines = placedMines + 1.0
+					else:
+						board[randCoords[0]][randCoords[1]] = 'X'
+						placedMines = placedMines + 1.0
+				elif placedMines+0.5 <= ceil(width*height*mine_ratio):
+					if "halfmine" in Globals.ownedItems:
+						board[randCoords[0]][randCoords[1]] = 'x'
+						placedMines = placedMines + 0.5
 	Globals.mineCount = placedMines
-	Globals.safeTiles = width*height-placedMines
 	
 	# Place numbers
+	var safeTiles = 0
 	for x in range(width):
 		for y in range(height):
 			if str(board[y][x]) not in mines:
+				safeTiles = safeTiles+1
 				var borderingMines = 0.0
 				var neighbors = Globals.getNeighbors([x,y], 1)
 				for offsetCoords in neighbors:
@@ -51,6 +67,7 @@ func generateBoard(width, height, mine_ratio, coords, distance) -> void:
 					# Generates possible exit coordinates
 					Globals.exitCoords.append([y,x])
 				
+	Globals.safeTiles = safeTiles
 	print(board)
 	# print(placedMines)
 	Globals.board = board
@@ -82,7 +99,16 @@ func visualizeBoard(width, height):
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	visualizeBoard(Globals.determineSize()[0],Globals.determineSize()[1])
+	
+	# Generate UI elements
+	get_parent().find_child("CurrencyText").text = str(int(Globals.currency))
 	get_parent().find_child("MineCount").text='Level [color="#00ee00"]%s[/color]\n ' % [Globals.level]
+	get_parent().find_child("HP").text = "%s HP" % Globals.lives
+	
+	if "homingmine" in Globals.ownedItems:
+		var homingminescene = preload("res://homingmine.tscn")
+		var homingmine = homingminescene.instantiate()
+		get_parent().add_child.call_deferred(homingmine)
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

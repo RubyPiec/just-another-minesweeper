@@ -4,7 +4,7 @@ extends TextureButton
 var availableOptions = []
 var option
 	
-func _make_custom_tooltip(for_text):
+func _make_custom_tooltip(_for_text):
 	var new_text = '[color="red"]hello i am here to placeholder.[/color]\nhi i am placeholder text.\n[font_size=30]hi[/font_size]'
 	if Globals.getShopType()=="upgrades":
 		new_text = '[font_size=30]%s[/font_size]\n%s\n\nCost: [color="#ffff00"]%s[/color]' % [option["name"],option["description"],option["cost"]]
@@ -36,6 +36,8 @@ func _ready() -> void:
 				optionNodes[0].visible = false
 				optionNodes[1].visible = false
 				optionNodes[2].visible = false
+				if shopType != "upgrades":
+					get_parent().find_child("Continue")._on_button_down()
 			1:
 				print(1)
 				optionNodes[0].visible = false
