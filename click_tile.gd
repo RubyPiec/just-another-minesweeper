@@ -53,8 +53,18 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 				texturePath = "res://textures/clicked tile 4andhalf.png"
 			5.0:
 				texturePath = "res://textures/clicked tile 5.png"
+			5.5:
+				texturePath = "res://textures/clicked tile 5andhalf.png"
 			6.0:
 				texturePath = "res://textures/clicked tile 6.png"
+			6.5:
+				texturePath = "res://textures/clicked tile 6andhalf.png"
+			7.0:
+				texturePath = "res://textures/clicked tile 7.png"
+			8.0:
+				texturePath = "res://textures/clicked tile 8.png"
+			PI:
+				texturePath = "res://textures/clicked tile pi.png"
 			null:
 				var unclickedTile = load("res://textures/unclicked tile.png")
 				for i in Globals.getNeighbors(coords,1):
