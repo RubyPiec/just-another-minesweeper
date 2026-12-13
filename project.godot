@@ -39,3 +39,4 @@ timers/tooltip_delay_sec=0.1
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
